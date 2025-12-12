@@ -49,16 +49,22 @@ defined('BASEPATH') or exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'auth';
+
+// User routes
+$route['user'] = 'user/index'; // <--- Arahkan ke Controller User, fungsi Index
+$route['user/(:any)'] = 'user/$1';
+
+// Default controller
+$route['default_controller'] = 'andon';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
-// Full routes for Electric feature (new controller will be `Electric`)
-$route['electric'] = 'electric';
-$route['electric/(:any)'] = 'electric/$1';
-// Full routes for Electric type management (new controller will be `Electric_type`)
-$route['electric_type'] = 'electric_type';
-$route['electric_type/(:any)'] = 'electric_type/$1';
+// Note: electrical controllers removed — routes cleaned
+
+$route['dashboard'] = 'andon';
+// Andon Dashboard routes
+$route['andon'] = 'andon';
+$route['andon/(:any)'] = 'andon/$1';
 
 // legacy pneumatic routes removed; electric is primary. If backward compatibility needed, re-add aliases.
 $route['storage/low_stock_detail'] = 'LowStock/detail';

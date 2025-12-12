@@ -1,19 +1,24 @@
 <?php
 /**
  * Report Model
- *
+ * 
  * Handles database operations related to reports, including generation and retrieval.
- *
- * @package ElectricalSystem
+ * 
+ * @package AndonSystem
  * @subpackage Models
  * @category Report
  * @version 1.0.0
+ * @author Apparel One Indonesia
  */
 defined('BASEPATH') or exit('No direct script access allowed');
 
 class Report_model extends CI_Model
 {
-
+    /**
+     * Class Constructor
+     * 
+     * Initializes the model and loads the database connection.
+     */
     public function __construct()
     {
         parent::__construct();
@@ -22,6 +27,11 @@ class Report_model extends CI_Model
 
     /**
      * Log a storage transaction
+     * 
+     * Records a transaction in the report table with the provided data.
+     * 
+     * @param array $data The transaction data to log
+     * @return bool True if the transaction was logged successfully
      */
     public function log_transaction($data)
     {
@@ -44,6 +54,12 @@ class Report_model extends CI_Model
 
     /**
      * Generate unique storing ID
+     * 
+     * Creates a unique identifier for a storage transaction based on action and location.
+     * 
+     * @param string $action The action type (store/take)
+     * @param string $location_id The location identifier
+     * @return string The generated storing ID
      */
     private function generate_storing_id($action, $location_id)
     {
@@ -56,6 +72,16 @@ class Report_model extends CI_Model
 
     /**
      * Log store transaction
+     * 
+     * Records a store transaction in the report table.
+     * 
+     * @param string $location_id The location identifier
+     * @param string $category The category of the item
+     * @param string $type_id The type identifier of the item
+     * @param string $nik The NIK of the user
+     * @param string|null $note Optional note for the transaction
+     * @param string|null $project_name Optional project name associated with the transaction
+     * @return bool True if the transaction was logged successfully
      */
     public function log_store_transaction($location_id, $category, $type_id, $nik, $note = null, $project_name = null)
     {
@@ -75,6 +101,15 @@ class Report_model extends CI_Model
 
     /**
      * Log take transaction
+     * 
+     * Records a take transaction in the report table.
+     * 
+     * @param string $location_id The location identifier
+     * @param string $category The category of the item
+     * @param string $type_id The type identifier of the item
+     * @param string $nik The NIK of the user
+     * @param string|null $note Optional note for the transaction
+     * @return bool True if the transaction was logged successfully
      */
     public function log_take_transaction($location_id, $category, $type_id, $nik, $note = null)
     {
@@ -92,6 +127,12 @@ class Report_model extends CI_Model
 
     /**
      * Get all transactions
+     * 
+     * Retrieves all transactions from the report table, optionally limited by pagination.
+     * 
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions
      */
     public function get_all_transactions($limit = null, $offset = 0)
     {
@@ -110,6 +151,14 @@ class Report_model extends CI_Model
 
     /**
      * Get transactions by date range
+     * 
+     * Retrieves transactions within a specific date range.
+     * 
+     * @param string $start_date The start date of the range
+     * @param string $end_date The end date of the range
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions within the date range
      */
     public function get_transactions_by_date($start_date, $end_date, $limit = null, $offset = 0)
     {
@@ -130,6 +179,13 @@ class Report_model extends CI_Model
 
     /**
      * Get transactions by user
+     * 
+     * Retrieves transactions performed by a specific user.
+     * 
+     * @param string $nik The NIK of the user
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions by the user
      */
     public function get_transactions_by_user($nik, $limit = null, $offset = 0)
     {
@@ -149,6 +205,13 @@ class Report_model extends CI_Model
 
     /**
      * Get transactions by location
+     * 
+     * Retrieves transactions for a specific location.
+     * 
+     * @param string $location_id The location identifier
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions for the location
      */
     public function get_transactions_by_location($location_id, $limit = null, $offset = 0)
     {
@@ -167,7 +230,14 @@ class Report_model extends CI_Model
     }
 
     /**
-     * Get transactions by action (store/take)
+     * Get transactions by action
+     * 
+     * Retrieves transactions based on the action type (store/take).
+     * 
+     * @param string $action The action type
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions by action
      */
     public function get_transactions_by_action($action, $limit = null, $offset = 0)
     {
@@ -186,7 +256,15 @@ class Report_model extends CI_Model
     }
 
     /**
-     * Get transactions for specific item
+     * Get transactions for a specific item
+     * 
+     * Retrieves transactions for a specific item based on category and type ID.
+     * 
+     * @param string $category The category of the item
+     * @param string $type_id The type identifier of the item
+     * @param int|null $limit The maximum number of transactions to retrieve
+     * @param int $offset The offset for pagination
+     * @return array The list of transactions for the item
      */
     public function get_item_transactions($category, $type_id, $limit = null, $offset = 0)
     {
@@ -207,6 +285,12 @@ class Report_model extends CI_Model
 
     /**
      * Get transaction statistics
+     * 
+     * Retrieves statistics about transactions, including totals and breakdowns.
+     * 
+     * @param string|null $start_date The start date for the statistics
+     * @param string|null $end_date The end date for the statistics
+     * @return array The transaction statistics
      */
     public function get_transaction_stats($start_date = null, $end_date = null)
     {
@@ -230,6 +314,12 @@ class Report_model extends CI_Model
 
     /**
      * Get daily transaction summary
+     * 
+     * Retrieves a summary of transactions grouped by day.
+     * 
+     * @param string|null $start_date The start date for the summary
+     * @param string|null $end_date The end date for the summary
+     * @return array The daily transaction summary
      */
     public function get_daily_summary($start_date = null, $end_date = null)
     {
@@ -255,6 +345,12 @@ class Report_model extends CI_Model
 
     /**
      * Search transactions
+     * 
+     * Searches transactions based on a search term and optional filters.
+     * 
+     * @param string $search_term The term to search for
+     * @param array $filters Optional filters to apply to the search
+     * @return array The list of matching transactions
      */
     public function search_transactions($search_term, $filters = array())
     {
@@ -301,6 +397,11 @@ class Report_model extends CI_Model
 
     /**
      * Count total transactions
+     * 
+     * Counts the total number of transactions based on optional filters.
+     * 
+     * @param array $filters Optional filters to apply to the count
+     * @return int The total number of transactions
      */
     public function count_transactions($filters = array())
     {

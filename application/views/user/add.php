@@ -1,62 +1,62 @@
-<!-- Card -->
 <div class="card mx-auto rounded-5 shadow border-0 mb-5 w-75" style="margin-top: 5rem;">
-    <!-- Card Header -->
-    <div class="card-header bg-transparent border-0 px-4 pt-3 pb-1">
-        <!-- Container -->
+    <div class="card-header bg-transparent border-0 px-4 pt-4 pb-2">
         <div class="d-flex align-items-center justify-content-between">
-            <!-- Title -->
-            <h4 class="m-0">Tambah Pengguna Electrical System</h4>
-
-            <!-- Back Button-->
-            <a href="<?= site_url('user'); ?>" class="btn btn-secondary rounded-pill">Kembali</a>
+            <h4 class="m-0 fw-bold text-primary">Tambah Pengguna Baru</h4>
+            <a href="<?= site_url('user'); ?>" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fas fa-arrow-left me-1"></i> Kembali
+            </a>
         </div>
     </div>
 
-    <!-- Card Body -->
     <div class="card-body p-4 pt-3">
         <form action="" method="post">
-            <!-- NIK Input Section -->
-            <div class="mb-2">
-                <label for="nik" class="form-label">NIK</label>
-                <div class="position-relative">
-                    <input id="nik" type="text" class="form-control rounded-pill pe-5 <?= form_error('nik') ? 'is-invalid' : '' ?>" name="nik" placeholder="123456789" value="<?= set_value('nik'); ?>" onkeyup="toggleClear('nik', 'clear-button-nik')" autocomplete="off">
-                    <img src="<?= base_url('assets/img/delete.png'); ?>" alt="delete" class="action-button clear-button" id="clear-button-nik" onclick="clearInput('nik', 'clear-button-nik')" aria-hidden="true">
-                    <?= form_error('nik', "<div class='invalid-feedback'>", "</div>"); ?>
-                </div>
-            </div>
-
-            <!-- Name Input Section -->
+            
             <div class="mb-3">
-                <label for="name" class="form-label">Nama</label>
+                <label for="nik" class="form-label fw-bold">NIK (Nomor Induk Karyawan)</label>
                 <div class="position-relative">
-                    <input id="name" type="text" class="form-control rounded-pill pe-5 <?= form_error('name') ? 'is-invalid' : '' ?>" name="name" placeholder="John Doe" value="<?= set_value('name'); ?>" onkeyup="toggleClear('name', 'clear-button-name')" autocomplete="off">
-                    <img src="<?= base_url('assets/img/delete.png'); ?>" alt="delete" class="action-button clear-button" id="clear-button-name" onclick="clearInput('name', 'clear-button-name')" aria-hidden="true">
-                    <?= form_error('name', "<div class='invalid-feedback'>", "</div>"); ?>
+                    <input id="nik" type="text" 
+                           class="form-control rounded-pill pe-5 py-2 <?= form_error('nik') ? 'is-invalid' : '' ?>" 
+                           name="nik" 
+                           placeholder="Contoh: 123456789" 
+                           value="<?= set_value('nik'); ?>" 
+                           autocomplete="off"
+                           minlength="7" maxlength="10">
+                    <?= form_error('nik', "<div class='invalid-feedback ps-3'>", "</div>"); ?>
+                </div>
+                <small class="text-muted ms-3">*Wajib angka, minimal 7 digit dan maksimal 9 digit.</small>
+            </div>
+
+            <div class="mb-3">
+                <label for="name" class="form-label fw-bold">Nama Lengkap</label>
+                <div class="position-relative">
+                    <input id="name" type="text" 
+                           class="form-control rounded-pill pe-5 py-2 <?= form_error('name') ? 'is-invalid' : '' ?>" 
+                           name="name" 
+                           placeholder="Contoh: John Doe" 
+                           value="<?= set_value('name'); ?>" 
+                           autocomplete="off">
+                    <?= form_error('name', "<div class='invalid-feedback ps-3'>", "</div>"); ?>
                 </div>
             </div>
 
-            <!-- Submit Button -->
-            <div class="text-center">
-                <button type="submit" class="btn btn-primary rounded-pill">Tambah</button>
+            <div class="mb-4">
+                <label for="role" class="form-label fw-bold">Jabatan / Role</label>
+                <select name="role" id="role" class="form-select rounded-pill py-2 <?= form_error('role') ? 'is-invalid' : '' ?>">
+                    <option value="" disabled selected>-- Pilih Jabatan --</option>
+                    
+                    <option value="technician_electric" <?= set_select('role', 'technician_electric'); ?>>Teknisi Elektrik</option>
+                    <option value="technician_mechanic" <?= set_select('role', 'technician_mechanic'); ?>>Teknisi Mekanik</option>
+                    
+                    <option value="super_user" <?= set_select('role', 'super_user'); ?>>Super User / GL (Bisa ACC)</option>
+                </select>
+                <?= form_error('role', "<div class='invalid-feedback ps-3'>", "</div>"); ?>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fw-bold shadow-sm">
+                    <i class="fas fa-save me-1"></i> Simpan Data
+                </button>
             </div>
         </form>
     </div>
 </div>
-
-<script>
-    /**
-     * Input-clear configuration mapping for form inputs with clear buttons.
-     * 
-     * @type {Array<{id: string, button: string}>}
-     */
-    window.inputConfigs = [{
-            id: 'nik',
-            button: 'clear-button-nik'
-        },
-        {
-            id: 'name',
-            button: 'clear-button-name'
-        }
-    ];
-</script>
-<script src="<?= base_url('assets/img/js/forminput.js'); ?>"></script>

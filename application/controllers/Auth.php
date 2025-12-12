@@ -3,10 +3,10 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * Authentication Controller
- *
- * Handles user authentication processes such as login and logout.
- *
- * @package ElectricalSystem
+ * 
+ * Manages user authentication processes such as login and logout.
+ * 
+ * @package AndonSystem
  * @subpackage Controllers
  * @category User
  * @author Apparel One Indonesia
@@ -15,8 +15,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Auth extends CI_Controller
 {
     /**
-     * Constructor
-     *
+     * Class Constructor
+     * 
      * Loads the required model for user authentication.
      */
     public function __construct()
@@ -27,10 +27,10 @@ class Auth extends CI_Controller
 
     /**
      * Default method for the Auth controller
-     *
+     * 
      * Displays the login page and handles login form submission.
      * Redirects authenticated users to the dashboard.
-     *
+     * 
      * @return void
      */
     public function index(): void
@@ -71,10 +71,10 @@ class Auth extends CI_Controller
 
     /**
      * Handles the login process
-     *
+     * 
      * Validates the NIK against the database and sets session data for the user.
      * Redirects to the dashboard upon successful login.
-     *
+     * 
      * @return void
      */
     private function _login(): void
@@ -111,9 +111,9 @@ class Auth extends CI_Controller
 
     /**
      * Handles the logout process
-     *
+     * 
      * Destroys the user session and redirects to the homepage.
-     *
+     * 
      * @return void
      */
     public function logout(): void

@@ -1,61 +1,70 @@
-<!-- Card -->
 <div class="card mx-auto rounded-5 shadow border-0 mb-5 w-75" style="margin-top: 5rem;">
-    <!-- Card Header -->
-    <div class="card-header bg-transparent border-0 px-4 pt-3 pb-1">
-        <!-- Container -->
+    <div class="card-header bg-transparent border-0 px-4 pt-4 pb-2">
         <div class="d-flex align-items-center justify-content-between">
-            <!-- Title -->
-            <h4 class="m-0">Edit Pengguna Electrical System</h4>
-
-            <!-- Back Button-->
-            <a href="<?= site_url('user'); ?>" class="btn btn-secondary rounded-pill">Kembali</a>
+            <h4 class="m-0 fw-bold text-primary">Edit Pengguna</h4>
+            <a href="<?= site_url('user'); ?>" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fas fa-arrow-left me-1"></i> Kembali
+            </a>
         </div>
     </div>
 
-    <!-- Card Body -->
     <div class="card-body p-4 pt-3">
+        
+        <?php if(empty($user)): ?>
+            <div class="alert alert-danger">Data User Kosong / Tidak Ditemukan.</div>
+        <?php else: ?>
+
         <form action="" method="post">
-            <!-- NIK Input Section (Disabled) -->
-            <div class="mb-2">
-                <label for="nik" class="form-label">NIK</label>
-                <input id="nik" type="text" class="form-control rounded-pill" name="nik" placeholder="<?= $user['nik'] ?>" disabled>
-            </div>
-
-            <!-- Name Input Section -->
+            
             <div class="mb-3">
-                <label for="name" class="form-label">Nama</label>
-                <div class="position-relative">
-                    <input id="name" type="text" class="form-control rounded-pill pe-5 <?= form_error('name') ? 'is-invalid' : '' ?>" name="name" placeholder="John Doe" value="<?= set_value('name') ? set_value('name') : $user['name']; ?>" onkeyup="toggleClear('name', 'clear-button-name')" autocomplete="off">
-                    <img src="<?= base_url('assets/img/delete.png'); ?>" alt="delete" class="action-button clear-button" id="clear-button-name" onclick="clearInput('name', 'clear-button-name')" aria-hidden="true">
-                    <?= form_error('name', "<div class='invalid-feedback'>", "</div>"); ?>
-                </div>
+                <label for="nik" class="form-label fw-bold">NIK</label>
+                <input id="nik" type="text" class="form-control rounded-pill bg-light text-muted" name="nik" 
+                       value="<?= isset($user['nik']) ? $user['nik'] : ''; ?>" readonly>
+                <small class="text-muted ms-3">*NIK tidak dapat diubah.</small>
             </div>
 
-            <?php if ($this->session->userdata('user_data')['nik'] !== $user['nik']) : ?>
-                <!-- Save and Delete Button (for other users) -->
-                <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-primary rounded-pill">Simpan</button>
-                    <a href="<?= site_url('user/delete/') . urlencode(base64_encode($user['nik'])); ?>" onclick="return confirm('Apakah anda yakin?')" class="btn btn-danger rounded-pill">Hapus</a>
-                </div>
-            <?php else : ?>
-                <!-- Save Button Only (for current user) -->
-                <div class="text-center">
-                    <button type="submit" class="btn btn-primary rounded-pill">Simpan</button>
-                </div>
-            <?php endif ?>
+            <div class="mb-3">
+                <label for="name" class="form-label fw-bold">Nama Lengkap</label>
+                <input id="name" type="text" 
+                       class="form-control rounded-pill py-2 <?= form_error('name') ? 'is-invalid' : '' ?>" 
+                       name="name" 
+                       value="<?= set_value('name') ? set_value('name') : (isset($user['name']) ? $user['name'] : ''); ?>" 
+                       autocomplete="off">
+                <?= form_error('name', "<div class='invalid-feedback ps-3'>", "</div>"); ?>
+            </div>
+
+            <div class="mb-4">
+                <label for="role" class="form-label fw-bold">Jabatan / Role</label>
+                <select name="role" id="role" class="form-select rounded-pill py-2 <?= form_error('role') ? 'is-invalid' : '' ?>">
+                    <?php 
+                        $currentRole = isset($user['role']) ? $user['role'] : ''; 
+                    ?>
+                    <option value="" disabled>-- Pilih Jabatan --</option>
+                    
+                    <option value="technician_electric" <?= $currentRole == 'technician_electric' ? 'selected' : '' ?>>Teknisi Elektrik</option>
+                    <option value="technician_mechanic" <?= $currentRole == 'technician_mechanic' ? 'selected' : '' ?>>Teknisi Mekanik</option>
+                    <option value="super_user" <?= $currentRole == 'super_user' ? 'selected' : '' ?>>Super User / GL</option>
+                    <option value="admin" <?= $currentRole == 'admin' ? 'selected' : '' ?>>Administrator</option>
+                    <option value="technician" <?= $currentRole == 'technician' ? 'selected' : '' ?>>Teknisi Umum</option>
+                </select>
+                <?= form_error('role', "<div class='invalid-feedback ps-3'>", "</div>"); ?>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fw-bold shadow-sm">
+                    Simpan Perubahan
+                </button>
+
+                <?php if (isset($this->session->userdata('user_data')['nik']) && $this->session->userdata('user_data')['nik'] !== $user['nik']) : ?>
+                    <a href="<?= site_url('user/delete/' . $user['nik']); ?>" 
+                       onclick="return confirm('Yakin ingin menghapus pengguna ini secara permanen?')" 
+                       class="btn btn-outline-danger rounded-pill px-4 py-2">
+                       Hapus Pengguna
+                    </a>
+                <?php endif ?>
+            </div>
         </form>
+        
+        <?php endif; ?>
     </div>
 </div>
-
-<script>
-    /**
-     * Input-clear configuration mapping for form inputs with clear buttons.
-     * 
-     * @type {Array<{id: string, button: string}>}
-     */
-    window.inputConfigs = [{
-        id: 'name',
-        button: 'clear-button-name'
-    }];
-</script>
-<script src="<?= base_url('assets/img/js/forminput.js'); ?>"></script>

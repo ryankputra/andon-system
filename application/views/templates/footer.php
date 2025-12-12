@@ -2,13 +2,13 @@
 
     <!-- Footer -->
     <footer class="fixed-bottom d-flex text-white px-2 py-1 justify-content-between" style="background-color: #004274; font-size: 10px;">
-        <span>Electrical System V 1.0</span>
+        <span>Andon System V 1.0</span>
         <span>Operation Excellence 2025</span>
     </footer>
 
     <!-- Scripts: Bootstrap then app logic (ASRS canonical) -->
     <script>
-        // Global vars used by ASRS scripts; set reasonable defaults for Electrical-system
+    // Global vars used by ASRS scripts; set reasonable defaults for Andon system
         window.notificationDuration = window.notificationDuration || 3000;
         window.popoverConfigs = window.popoverConfigs || [];
         window.inputConfigs = window.inputConfigs || [];

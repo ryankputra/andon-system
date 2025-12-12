@@ -1,24 +1,140 @@
+/* Global Styles */
+
+/* Utility Classes */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Navbar */
 .navbar-logo-aoi {
-	height: 2.25rem;
+    height: 2.25rem;
 }
 
+/* Buttons */
 .action-button {
-	width: 1.5rem;
+    width: 1.5rem;
 }
 
-.clear-button {
-	position: absolute;
-	top: 50%;
-	right: 1rem;
-	transform: translateY(-50%);
-	z-index: 40;
-	cursor: pointer;
-	display: none;
-	width: 1.25rem; /* slightly smaller to fit inside input */
-	height: auto;
-	opacity: 0.85;
-	transition: opacity .12s ease, transform .12s ease;
+.btn-delete-soft {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
 }
+
+.btn-delete-soft:hover {
+    background-color: #ef4444;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+}
+
+.btn-add-glow {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.btn-add-glow:hover {
+    transform: translateY(-2px);
+    background: #5a67d8;
+}
+
+/* Cards */
+.custom-card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.custom-header {
+    background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+    color: white;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-header h3 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.custom-header p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Tables */
+.table-hover tbody tr {
+    transition: all 0.2s ease-in-out;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f3f6;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+}
+
+/* Badges */
+.badge-line {
+    background-color: #eef2ff;
+    color: #4f46e5;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+.empty-state img {
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+.empty-state h5 {
+    font-size: 1.5rem;
+    color: #6c757d;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    color: #adb5bd;
+}
+
+/* Notifications */
+.cust-notification {
+    position: fixed;
+    z-index: 1100;
+    top: 4rem;
+    left: 1rem;
+    right: 1rem;
+    border-radius: 20px;
+}
+
+.cust-fade-out {
+    -webkit-animation: cust-fade-out 250ms ease-out both;
+    animation: cust-fade-out 250ms ease-out both;
+}
+
+/* Specific Component Styles */
 
 /* Ensure input-group positioned wrapper shrinks correctly in flex layout */
 .input-group .position-relative {
@@ -27,24 +143,20 @@
 
 /* Make clear button appear above the submit button */
 .input-group .clear-button {
-	z-index: 70; /* above the input-group button */
+    z-index: 70; /* above the input-group button */
 }
 
 /* Give the submit button a lower stacking context to avoid overlapping the clear icon */
 .input-group .btn {
-	z-index: 10;
+    z-index: 10;
 }
 
 /* Slightly nudge the clear icon left on narrow screens to avoid overlap */
 @media (max-width: 576px) {
-	.input-group .clear-button {
-		right: 2.25rem; /* move a bit left to stay within the input */
-		width: 1rem; /* reduce clear icon size on very small screens */
-	}
-}
-
-.cursor-pointer {
-	cursor: pointer;
+    .input-group .clear-button {
+        right: 2.25rem; /* move a bit left to stay within the input */
+        width: 1rem; /* reduce clear icon size on very small screens */
+    }
 }
 
 .page-item:first-child .page-link {
@@ -55,102 +167,6 @@
 .page-item:last-child .page-link {
 	border-top-right-radius: 999px;
 	border-bottom-right-radius: 999px;
-}
-
-.cust-notification {
-	 /* Use fixed positioning and a high z-index so notifications appear
-		 above the fixed header (Bootstrap's fixed-top uses z-index ~1030). */
-	 position: fixed;
-	 z-index: 1100;
-	 /* Default top offset chosen to sit below a typical fixed header.
-		 Adjust if your header is taller/shorter. */
-	 top: 4rem;
-	 left: 1rem;
-	 right: 1rem;
-	 border-radius: 20px;
-}
-
-.cust-fade-out {
-	-webkit-animation: cust-fade-out 250ms ease-out both;
-	animation: cust-fade-out 250ms ease-out both;
-}
-
-.alert {
-	border-radius: 20px;
-}
-
-@-webkit-keyframes cust-fade-out {
-	0% {
-		opacity: 1;
-	}
-	99% {
-		opacity: 0;
-	}
-	100% {
-		display: none;
-	}
-}
-@keyframes cust-fade-out {
-	0% {
-		opacity: 1;
-	}
-	99% {
-		opacity: 0;
-	}
-	100% {
-		display: none;
-	}
-}
-
-/* Electric thumbnail styles for consistent image display */
-.electric-thumb {
-	width: 100%;
-	height: 180px;
-	overflow: hidden;
-	background: #f8f9fa;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 15px;
-	border-radius: 0.375rem 0.375rem 0 0;
-}
-
-.electric-thumb img {
-	max-width: 100%;
-	max-height: 100%;
-	object-fit: contain;
-	display: block;
-	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-.electric-type-grid .card {
-	border: 1px solid #e9ecef;
-	transition: transform .12s ease, box-shadow .12s ease;
-}
-
-.electric-type-grid .card:hover {
-	transform: translateY(-6px);
-	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
-	border-color: #dee2e6;
-}
-
-.electric-type-grid .card-body {
-	background: #fff;
-	border-top: 1px solid #f1f3f4;
-}
-
-@media (max-width: 768px) {
-	.cust-action-card-container {
-		gap: 3rem;
-	}
-
-	/* On small screens the header is usually taller; reduce horizontal margins
-	   and top offset so the notification stays visible and not too large. */
-	.cust-notification {
-		left: 0.5rem;
-		right: 0.5rem;
-		top: 3.25rem;
-	}
 }
 
 .cust-action-card {
@@ -165,28 +181,8 @@
 	}
 }
 
-/* Styles for electric type view (moved from view file for consistency) */
-.electric-type-label {
-    font-weight: 600;
-    letter-spacing: .2px;
-    color: #495057;
-}
-
-.electric-type-grid a:focus .card {
-    outline: 3px solid rgba(0, 123, 255, 0.12);
-    border-color: #007bff;
-}
-
-.electric-type-grid a {
-    text-decoration: none !important;
-}
-
-/* small visual focus state for keyboard users */
-.electric-type-grid .card.focus {
-    box-shadow: 0 0 0 3px rgba(0,123,255,0.08);
-}
-
-/* Support both .thumb (used in view) and .electric-thumb (existing helper) */
+/* Electric-specific styles removed — electrical module deleted. */
+/* Support both .thumb (used in view) and any thumbnail helpers */
 .thumb {
     height: 160px;
     overflow: hidden;
@@ -305,5 +301,73 @@ div.card.mx-auto.rounded-5 > .card-body {
 }
 .table-hover tbody tr:hover {
 	background-color: rgba(0, 86, 166, 0.05);
+}
+
+/* Styles for Andon Dashboard */
+.line-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: none; 
+}
+
+.line-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Warna Status */
+.card-waiting {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+}
+
+.card-in-progress {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #212529;
+}
+
+/* Timer & Text */
+.timer-label {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 4px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 0.9rem; /* Font timer disesuaikan */
+}
+
+.btn-action {
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-size: 0.75rem; /* Font tombol disesuaikan agar muat */
+    padding: 5px 10px;
+}
+
+.list-group-item {
+    font-size: 1.1rem; 
+}
+.list-group-item .badge {
+    font-size: 1rem; 
+}
+.list-group-item .small {
+    font-size: 0.9rem; 
+}
+
+/* Styles for Line Management */
+.line-container {
+    max-width: 900px;
+    margin-top: 6rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Line Card Background Color */
+.line-card {
+    background-color: #CAEEFB !important;
 }
 

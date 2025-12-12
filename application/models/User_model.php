@@ -3,33 +3,32 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
  * User Model
- *
- * Handles database operations related to users, including authentication and profile management.
- *
- * @package ElectricalSystem
+ * 
+ * Handles database operations related to users, including authentication, profile management,
+ * role management, and safe session handling.
+ * 
+ * @package AndonSystem
  * @subpackage Models
  * @category User
- * @version 1.0.0
+ * @version 1.1.0
+ * @author Apparel One Indonesia
  */
 class User_model extends CI_Model
 {
     /**
-     * The name of the user database table used by this model.
-     *
-     * @var string
+     * @var string The name of the user database table used by this model.
      */
     private string $userTable = 'as_user';
 
     /**
      * Retrieves a list of users based on search, filter, and sort criteria.
-     *
-     * @param int         $limit         Number of records to retrieve.
-     * @param int         $start         Offset for pagination.
-     * @param string|null $searchKeyword Optional keyword to search in `nik` or `name` fields.
-     * @param array|null  $filterKeyword Optional associative array of filters.
-     * @param string|null $sortKeyword   Optional sort criteria in the format "field-order".
-     *
-     * @return array An array of user records matching the criteria.
+     * 
+     * @param int $limit The maximum number of users to retrieve
+     * @param int $start The offset for pagination
+     * @param string|null $searchKeyword The search keyword to filter users
+     * @param array|null $filterKeyword Additional filters to apply
+     * @param string|null $sortKeyword The sorting criteria
+     * @return array The list of users
      */
     public function getUser(int $limit, int $start, ?string $searchKeyword = null, ?array $filterKeyword = null, ?string $sortKeyword = null): array
     {
@@ -47,11 +46,10 @@ class User_model extends CI_Model
 
     /**
      * Counts the number of user records matching search and filter criteria.
-     *
-     * @param string|null $searchKeyword Optional keyword to search in `nik` or `name` fields.
-     * @param array|null  $filterKeyword Optional associative array of filters.
-     *
-     * @return int The total number of records matching the criteria.
+     * 
+     * @param string|null $searchKeyword The search keyword to filter users
+     * @param array|null $filterKeyword Additional filters to apply
+     * @return int The total number of matching user records
      */
     public function countUser(?string $searchKeyword = null, ?array $filterKeyword = null): int
     {
@@ -61,12 +59,11 @@ class User_model extends CI_Model
 
     /**
      * Retrieves distinct values of a specific field for filter dropdowns.
-     *
-     * @param string      $field         The field to retrieve distinct values from.
-     * @param string|null $searchKeyword Optional keyword to search in `nik` or `name` fields.
-     * @param array|null  $filterKeyword Optional associative array of filters.
-     *
-     * @return array An array of distinct values.
+     * 
+     * @param string $field The field to retrieve distinct values for
+     * @param string|null $searchKeyword The search keyword to filter users
+     * @param array|null $filterKeyword Additional filters to apply
+     * @return array The distinct values of the specified field
      */
     public function getUserFilter(string $field, ?string $searchKeyword = null, ?array $filterKeyword = null): array
     {
@@ -79,68 +76,78 @@ class User_model extends CI_Model
 
     /**
      * Inserts a new user record into the database.
-     *
+     * 
      * @return void
      */
     public function addUser(): void
     {
+        // Safe Session Handling (Prevent Array offset on null error)
+        $session = $this->session->userdata('user_data');
+        $editor = isset($session['nik']) ? $session['nik'] : 'system';
+
         $userData = [
             'nik'        => $this->input->post('nik', true),
             'name'       => ucwords(strtolower($this->input->post('name', true))),
-            'created_at' => mdate('%Y-%m-%d %H:%i:%s', now('Asia/Jakarta')),
-            'updated_at' => mdate('%Y-%m-%d %H:%i:%s', now('Asia/Jakarta')),
-            'editor'     => $this->session->userdata('user_data')['nik'],
+            'role'       => $this->input->post('role', true), // Added Role
+            'created_at' => date('Y-m-d H:i:s'), // Standard Date format
+            'updated_at' => date('Y-m-d H:i:s'),
+            'editor'     => $editor, // Fixed Editor
         ];
         $this->db->insert($this->userTable, $userData);
     }
 
     /**
      * Retrieves a single user record by their unique NIK.
-     *
-     * @param int $nik The NIK of the user to retrieve.
-     *
-     * @return array|null The user record, or null if not found.
+     * 
+     * @param string|int $nik The NIK of the user to retrieve
+     * @return array|null The user record, or null if not found
      */
-    public function getByNik(int $nik): ?array
+    public function getByNik($nik): ?array
     {
-        return $this->db->get_where($this->userTable, ['nik' => $nik])->row_array();
+        $nik = trim((string)$nik);
+        $result = $this->db->get_where($this->userTable, ['nik' => $nik])->row_array();
+        return $result;
     }
 
     /**
      * Updates an existing user's details.
-     *
-     * @param int $nik The NIK of the user to update.
-     *
+     * 
+     * @param int $nik The NIK of the user to update
      * @return void
      */
     public function editUser(int $nik): void
     {
+        // Safe Session Handling
+        $session = $this->session->userdata('user_data');
+        $editor = isset($session['nik']) ? $session['nik'] : 'system';
+
         $userData = [
             'name'       => ucwords(strtolower($this->input->post('name', true))),
-            'updated_at' => mdate('%Y-%m-%d %H:%i:%s', now('Asia/Jakarta')),
-            'editor'     => $this->session->userdata('user_data')['nik'],
+            'role'       => $this->input->post('role', true), // Added Role update
+            'updated_at' => date('Y-m-d H:i:s'),
+            'editor'     => $editor, // Fixed Editor
         ];
-        $this->db->update($this->userTable, $userData, ['nik' => $nik]);
+        
+        $this->db->where('nik', $nik);
+        $this->db->update($this->userTable, $userData);
     }
 
     /**
      * Deletes a user record based on their NIK.
-     *
-     * @param int $nik The NIK of the user to delete.
-     *
+     * 
+     * @param string|int $nik The NIK of the user to delete
      * @return void
      */
-    public function deleteUser(int $nik): void
+    public function deleteUser($nik): void
     {
         $this->db->where('nik', $nik)->delete($this->userTable);
     }
 
     /**
      * Checks if a given NIK already exists in the database.
-     *
-     * @param int $nik The NIK to check.
-     *
-     * @return bool Returns true if the NIK exists, false otherwise.
+     * 
+     * @param int $nik The NIK to check for existence
+     * @return bool True if the NIK exists, false otherwise
      */
     public function isNikExists(int $nik): bool
     {
@@ -149,9 +156,8 @@ class User_model extends CI_Model
 
     /**
      * Inserts multiple user records in a single batch operation.
-     *
-     * @param array $data An array of associative arrays containing user data.
-     *
+     * 
+     * @param array $data The user data to insert
      * @return void
      */
     public function insertBatch(array $data): void
@@ -160,11 +166,10 @@ class User_model extends CI_Model
     }
 
     /**
-     * A private helper method to apply search and filter conditions for user retrieval.
-     *
-     * @param string|null $searchKeyword Optional keyword to search in user fields.
-     * @param array|null  $filterKeyword Optional associative array of filters.
-     *
+     * A private helper method to apply search and filter conditions.
+     * 
+     * @param string|null $searchKeyword The search keyword to filter users
+     * @param array|null $filterKeyword Additional filters to apply
      * @return void
      */
     private function userSearchAndFilters(?string $searchKeyword, ?array $filterKeyword): void
@@ -173,6 +178,7 @@ class User_model extends CI_Model
             $this->db->group_start()
                 ->like('nik', trim($searchKeyword))
                 ->or_like('name', trim($searchKeyword))
+                ->or_like('role', trim($searchKeyword)) // Added capability to search by role
                 ->group_end();
         }
         if ($filterKeyword && is_array($filterKeyword)) {
